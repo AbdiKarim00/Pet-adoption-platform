@@ -1,0 +1,76 @@
+
+> pawsconnect-backend@1.0.0 migrate
+> ts-node src/database/migrate.ts
+
+Starting database migrations...
+Executed query {
+  text: '\n' +
+    '    CREATE TABLE IF NOT EXISTS migrations (\n' +
+    '      id SERIAL PRIMARY KEY,\n' +
+    '      name VARCHAR(255) NOT NULL UNIQUE,\n' +
+    '      executed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n' +
+    '    );\n' +
+    '  ',
+  duration: 74,
+  rows: null
+}
+Executed query {
+  text: 'SELECT name FROM migrations ORDER BY id',
+  duration: 5,
+  rows: 1
+}
+Skipping already executed migration: 001_initial_schema
+Executing migration: 002_create_users_table
+Database query error: error: relation "idx_users_email" already exists
+    at /Users/abu/Downloads/cat platform/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Database.query (/Users/abu/Downloads/cat platform/backend/src/database/connection.ts:28:19)
+    at async runMigrations (/Users/abu/Downloads/cat platform/backend/src/database/migrate.ts:50:7) {
+  length: 97,
+  severity: 'ERROR',
+  code: '42P07',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'index.c',
+  line: '900',
+  routine: 'index_create'
+}
+Migration failed: error: relation "idx_users_email" already exists
+    at /Users/abu/Downloads/cat platform/node_modules/pg-pool/index.js:45:11
+    at processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async Database.query (/Users/abu/Downloads/cat platform/backend/src/database/connection.ts:28:19)
+    at async runMigrations (/Users/abu/Downloads/cat platform/backend/src/database/migrate.ts:50:7) {
+  length: 97,
+  severity: 'ERROR',
+  code: '42P07',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'index.c',
+  line: '900',
+  routine: 'index_create'
+}
+npm error Lifecycle script `migrate` failed with error:
+npm error code 1
+npm error path /Users/abu/Downloads/cat platform/backend
+npm error workspace pawsconnect-backend@1.0.0
+npm error location /Users/abu/Downloads/cat platform/backend
+npm error command failed
+npm error command sh -c ts-node src/database/migrate.ts
